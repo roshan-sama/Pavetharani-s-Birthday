@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="en-us">
+  <head>
+    <meta charset="utf-8">
+    <meta http-equiv="Content-Type" content="text/html; charset=utf-8">
+    <title>Unity WebGL Player | PavesBday</title>
+    <link rel="shortcut icon" href="TemplateData/favicon.ico">
+    <link rel="stylesheet" href="TemplateData/style.css">
+    <!-- Font Awesome -->
+    <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.1/css/all.min.css"
+    rel="stylesheet"
+    />
+    <!-- Google Fonts -->
+    <link
+    href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
+    rel="stylesheet"
+    />
+    <!-- MDB -->
+    <link
+    href="https://cdnjs.cloudflare.com/ajax/libs/mdb-ui-kit/3.2.0/mdb.min.css"
+    rel="stylesheet"
+    />
+    <style>
+        .grad-rep {
+            background: repeating-linear-gradient(45deg, #fd9d4f 33vw, #8f2d00 100vw, #fd9d4f 133vw);
+        }
+    </style>
+  </head>
+  <body class="grad-rep">
+    <div class="container-fluid" style="min-height: 100vh">
+      <div class="row">
+        <div class="col-md-6 col-12 mx-auto my-3">
+          <div class="card my-2 p-2 border border-dark">
+            <div class="h3">
+              Happy birthday Pave! 🎉🎉🎉
+            </div>
+            <p>
+              I made a game where you can collect a bunch of presents lelele.<br />
+              Use 'a' and 'd' to move your basket and catch them before they fall<br />
+              You have 30 seconds! Good luck :)))
+            </p>
+          </div>
+        </div>
+        <div class="col-auto mx-auto">
+          <div class="card p-2 m-1">
+            <div class="text-center">
+              <div class="row">
+                <div class="col-auto mx-auto">
+                <canvas id="unity-canvas"></canvas>
+                <div id="unity-loading-bar">
+                  <div id="unity-logo"></div>
+                  <div id="unity-progress-bar-empty">
+                    <div id="unity-progress-bar-full"></div>
+                  </div>
+                </div>
+                </div>
+              </div>
+              <div id="unity-mobile-warning">
+                WebGL builds are not supported on mobile devices.
+              </div>
+              <div id="unity-footer">
+                <div id="unity-fullscreen-button"></div>
+                <div id="unity-build-title">Fullscreen</div>
+              </div>
+            </div>
+          </div>  
+        </div>
+      </div>
+    <script>
+      var buildUrl = "Build";
+      var loaderUrl = buildUrl + "/Build.loader.js";
+      var config = {
+        dataUrl: buildUrl + "/Build.data",
+        frameworkUrl: buildUrl + "/Build.framework.js",
+        codeUrl: buildUrl + "/Build.wasm",
+        streamingAssetsUrl: "StreamingAssets",
+        companyName: "DefaultCompany",
+        productName: "PavesBday",
+        productVersion: "1.0",
+      };
+
+      var container = document.querySelector("#unity-container");
+      var canvas = document.querySelector("#unity-canvas");
+      var loadingBar = document.querySelector("#unity-loading-bar");
+      var progressBarFull = document.querySelector("#unity-progress-bar-full");
+      var fullscreenButton = document.querySelector("#unity-fullscreen-button");
+      var mobileWarning = document.querySelector("#unity-mobile-warning");
+
+      if (/iPhone|iPad|iPod|Android/i.test(navigator.userAgent)) {
+        container.className = "unity-mobile";
+        config.devicePixelRatio = 1;
+        mobileWarning.style.display = "block";
+        setTimeout(() => {
+          mobileWarning.style.display = "none";
+        }, 5000);
+      } else {
+        canvas.style.width = "960px";
+        canvas.style.height = "600px";
+      }
+      loadingBar.style.display = "block";
+
+      var script = document.createElement("script");
+      script.src = loaderUrl;
+      script.onload = () => {
+        createUnityInstance(canvas, config, (progress) => {
+          progressBarFull.style.width = 100 * progress + "%";
+        }).then((unityInstance) => {
+          loadingBar.style.display = "none";
+          fullscreenButton.onclick = () => {
+            unityInstance.SetFullscreen(1);
+          };
+        }).catch((message) => {
+          alert(message);
+        });
+      };
+      document.body.appendChild(script);
+    </script>
+  </body>
+</html>
